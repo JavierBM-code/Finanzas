@@ -1,4 +1,4 @@
-const V="finanzas-v8",F=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+const V="finanzas-v9",F=["./","index.html","manifest.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
@@ -13,7 +13,7 @@ async function chk(){
   if((await kv("get","on"))===false)return;
   const L=(await kv("get","rem"))||[],sh=(await kv("get","shown"))||{},n=Date.now();let c=0;
   for(const r of L)if(r.at<=n&&r.until>=n&&!sh[r.key]){
-    await self.registration.showNotification(r.title,{body:r.body,tag:r.key,icon:"icon-192.png",badge:"icon-192.png",data:{url:r.url},actions:[{action:"paid",title:"Marcar pagado"}]});
+    await self.registration.showNotification(r.title,{body:r.body,tag:r.key,icon:"icon-192.png",badge:"icon-192.png",data:{url:r.url},actions:r.noact?[]:[{action:"paid",title:"Registrar pago"}]});
     sh[r.key]=1;c=1}
   if(c)await kv("put","shown",sh)}
 function parts(tz){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
