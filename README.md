@@ -6,14 +6,28 @@ Los datos se guardan solo en el navegador del dispositivo.
 
 Archivos: index.html, manifest.json, sw.js, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
 
-Mis tarjetas: cada tarjeta se registra una sola vez (línea, cierre y regla de pago); el crédito utilizado y disponible se calcula solo.
-Cada compra se asigna al ciclo según el día de cierre de la tarjeta y el vencimiento se calcula con su
-regla de pago (día fijo posterior al cierre o días de plazo). La fecha del banco puede confirmarse a mano.
+Mis tarjetas (más › Mis tarjetas): botón "Agregar tarjeta" (nombre, entidad, tipo, día de cierre, día de pago, línea total, moneda).
+Nunca se piden número completo, CVV ni claves. Cada tarjeta se muestra como tarjeta visual (línea, utilizado, disponible, próximo cierre,
+próximo pago, deuda del periodo y barra de uso). Al tocarla se abre su panel con cuatro pestañas: Ciclo (periodo actual, cierre, pago,
+compras, cuotas, pagos y saldo pendiente), Cuotas (cronograma por compra), Historial (con filtros por fecha, tipo y estado) y Opciones.
+La pestaña "Resumen" muestra deuda total, crédito utilizado/disponible, próximos pagos, cuotas pendientes, intereses y gastos por tarjeta y categoría.
+Cada compra se asigna al ciclo según el cierre; una compra posterior al cierre pasa al siguiente periodo. Los meses cortos se ajustan al último día.
 
-Cuotas e intereses: al registrar una compra con tarjeta puedes indicar el número de cuotas y los intereses totales (opcional).
-El monto de la compra cuenta como gasto; los intereses no. El crédito utilizado incluye compra + intereses. Cada cuota se
-factura en un estado de cuenta distinto (la primera en el ciclo de la compra, las demás en los siguientes); las futuras
-aparecen como "Cuotas por facturar" y en el calendario del mes en que vencen.
+Registrar movimiento: Compra (una cuota, cuotas sin intereses o cuotas con intereses), Pago de tarjeta y Devolución/ajuste.
+- Sin intereses: el importe se reparte y se corrige el centavo en la última cuota (100 en 3 = 33.33 + 33.33 + 33.34).
+- Con intereses: se ingresa tasa y tipo (TEM, TEA o mensual simple); TEM/TEA calculan cuota fija (sistema francés). Si el banco informa su
+  cuota o su total, esas cifras mandan sobre la tasa. Se muestran capital, intereses, cuota, total y costo adicional.
+- Pago: reduce deuda y libera crédito sin crear un gasto nuevo. Admite pagos parciales y totales; con fecha futura queda programado y se aplica al llegar el día.
+- Devolución/ajuste: reduce la deuda sin mover ninguna cuenta.
+El monto de la compra cuenta como gasto una sola vez; los intereses no. Una compra con cuotas ya pagadas no se puede borrar ni cambiar de importe
+(solo descripción y categoría); para corregirla se registra una devolución o ajuste.
+
+Cuentas (más › Cuentas): cuentas con saldo inicial (banco o efectivo). Los ingresos y gastos con cuenta, y los pagos de tarjeta, mueven su saldo;
+las compras con tarjeta no lo mueven hasta que se pagan.
+
+Datos: la versión de datos es 3. Al abrir por primera vez con datos antiguos se guarda una copia automática (clave finanzas-prev-v2 del navegador),
+las cuotas antiguas (q/ti) se convierten a cronograma con el mismo total y las tarjetas reciben moneda PEN. Por ahora solo soles; el campo de moneda ya existe.
+
 
 Calendario: además de los vencimientos, se marca con ◆ la fecha de cierre de cada tarjeta activa. Con los recordatorios
 activados y las opciones "1 día antes" / "El mismo día", también se avisa del cierre.
